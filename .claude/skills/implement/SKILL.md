@@ -98,3 +98,19 @@ When the scripts exist:
 - [ ] `docker compose up` starts cleanly (skip if the project has no Compose file)
 
 If any gate fails, send the failure log back to the sub-agent. Do not report the ticket done.
+
+---
+
+## Step 7 · Validate criteria + update records
+
+After the quality gate passes:
+
+1. **Tick every acceptance-criterion checkbox** in `ticket/NN-*.md` — change every `- [ ]` to `- [x]`. Verify each one against the actual files/outputs before ticking; do not tick blindly.
+
+2. **Update the todo list** — mark the corresponding task as `completed` in TodoWrite. The task description should note the criteria count: `T[NN]: [title] — validated [N]/[N] criteria ✅`.
+
+3. **Report to the user**:
+   ```
+   ✅ T[NN] done — [N]/[N] criteria checked, quality gate passed
+   ```
+   Then ask: **"Implement T[next] next?"**

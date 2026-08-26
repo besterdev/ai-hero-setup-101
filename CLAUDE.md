@@ -115,7 +115,8 @@ yes / start / go → Phase 4. no / later → stop; user calls `/implement` later
 3. Pack context as **pointers**: ticket · relevant `CONTEXT.md` terms · matching rules · SPEC section for this ticket · `git status` + `git log --oneline -10` · test seam.
 4. Brief and spawn `generalPurpose`. Scope = this ticket only. Tick every acceptance criterion.
 5. **You** run the quality gate. Fail → send back with the log.
-6. On `/build`, ask **"Implement T[next] next?"** before the next ticket.
+6. After gate passes: tick every `- [ ]` → `- [x]` in `ticket/NN-*.md` (verify each against actual files), then update the todo list (TodoWrite) marking the task completed with validated criteria count.
+7. On `/build`, ask **"Implement T[next] next?"** before the next ticket.
 
 ### Quality gate
 

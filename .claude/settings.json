@@ -21,7 +21,8 @@
       "Bash(find . -name*)",
       "Bash(ls*)",
       "Bash(mkdir -p*)",
-      "Edit(/.claude/skills/pipeline/**)"
+      "Edit(/.claude/skills/pipeline/**)",
+      "Bash(pnpm install *)"
     ]
   },
   "hooks": {
