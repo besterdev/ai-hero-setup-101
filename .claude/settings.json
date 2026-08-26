@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run type-check)",
+      "Bash(npm run test:unit)",
+      "Bash(npm run test:integration)",
+      "Bash(npm run build)",
+      "Bash(npm install)",
+      "Bash(npx prisma migrate*)",
+      "Bash(npx prisma db seed)",
+      "Bash(npx prisma generate)",
+      "Bash(docker compose up*)",
+      "Bash(docker compose down*)",
+      "Bash(docker compose build*)",
+      "Bash(git status)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(find . -name*)",
+      "Bash(ls*)",
+      "Bash(mkdir -p*)",
+      "Edit(/.claude/skills/pipeline/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"\nconst path = require('path');\nconst f = process.env.TOOL_OUTPUT_FILE || '';\nconst p = (process.env.CLAUDE_TOOL_PARAMS || '');\nif (p.includes('docs/SPEC.md')) { console.log('\\n[pipeline] ✅ Phase 2 complete — docs/SPEC.md written'); }\nif (p.includes('ticket/00-overview.md')) { console.log('\\n[pipeline] ✅ Phase 3 complete — tickets written'); }\nif (p.includes('CONTEXT.md')) { console.log('\\n[pipeline] ✅ CONTEXT.md updated'); }\n\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[harness] bash: '\"$TOOL_INPUT_COMMAND\" 2>/dev/null | head -1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}
