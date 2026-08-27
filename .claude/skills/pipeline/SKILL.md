@@ -49,6 +49,7 @@ Extract and note:
 
 | File | Read if exists |
 |---|---|
+| `README.md` | ✅ if exists — stack, folder layout, how to run (SPEC + CONTEXT win on disagreement) |
 | `requirements/FUNCTIONAL_REQUIREMENTS.md` | ✅ always |
 | `requirements/NON_FUNCTIONAL_REQUIREMENTS.md` | ✅ always |
 | `requirements/README.md` | ⚠️ not canonical — ignore Admin / `apps/` layout |
@@ -78,7 +79,7 @@ Becomes the grilling frontier.
 ### Step 1c — Brief the user
 
 ```
-📋 Read: prototype/ ([N] files) · requirements/FUNCTIONAL_REQUIREMENTS.md · requirements/NON_FUNCTIONAL_REQUIREMENTS.md · [other files]
+📋 Read: prototype/ ([N] files) · README.md · requirements/FUNCTIONAL_REQUIREMENTS.md · requirements/NON_FUNCTIONAL_REQUIREMENTS.md · [other files]
 
 ✅ Pre-settled from documents ([N] decisions):
    • [decision]: [value] — source: [file §section]
@@ -215,7 +216,7 @@ Include these instructions verbatim in the sub-agent prompt:
 > 1. Read the ticket file from `ticket/NN-*.md`
 > 2. Classify task type (coding / security / frontend / schema / deploy)
 > 3. Load the corresponding rules from `.claude/rules/*.md`
-> 4. Implement the ticket: write code, write tests, ensure all acceptance criteria are checked off
+> 4. Implement the ticket: write code, write tests, ensure all acceptance criteria are checked off. If `prototype/` exists and the ticket has UI, match that design; do not invent a new look; reimplement in the product stack (do not copy prototype code).
 > 5. Run the quality gate:
 >    - `npm run lint` — zero warnings/errors
 >    - `npm run type-check` — zero TypeScript errors
@@ -240,7 +241,7 @@ When the user says `/code-review`, `"review"`, or `"review ticket NN"`, the **or
 2. Read `docs/SPEC.md` to recall original design intent
 3. Run `git diff main` (or relevant branch) to see all changes
 4. Invoke the `code-review` skill
-5. Report findings — flag any drift between intent (Phase 1 decisions) and implementation
+5. Report findings — flag any drift between intent (Phase 1 decisions) and implementation. If `prototype/` exists, flag UI that does not match it.
 
 The orchestrator is well-positioned for Phase 5 because it ran Phase 1 and holds the original design decisions.
 

@@ -53,6 +53,7 @@ Choose **all** that apply, then load the matching files:
 | Quality gate | `CLAUDE.md` Quality gate |
 | Git state | `git status` + `git log --oneline -10` |
 | Test seam | Pick from SPEC (HTTP integration / service unit / component, or the seams the spec names) |
+| UI design | `prototype/` **if that folder exists** and this ticket has UI — source of truth for screens, layout, visual language, interaction. Match it. Reimplement in the product stack; do not copy prototype code. Omit this pointer if `prototype/` is absent. |
 
 Ownership is role-specific, inside the service method: fetch the resource, assert the caller matches the owner field defined in `docs/CONTEXT.md` / `docs/SPEC.md`, throw `ForbiddenError` on mismatch. Do not invent a generic `ownerId` unless the spec names that field.
 
@@ -62,6 +63,7 @@ Ownership is role-specific, inside the service method: fetch the resource, asser
 
 > You are implementing **[ticket title]**.
 > Product name, roles, and vocabulary come from `docs/CONTEXT.md`.
+> If `prototype/` exists and this ticket has UI: match that design (screens, layout, visual language, interaction). Do not invent a new look. Reimplement in the product stack; do not copy prototype code.
 > Work only within this ticket. When done, every acceptance criterion checkbox must be ticked.
 > Do not commit unless asked.
 

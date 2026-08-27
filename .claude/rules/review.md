@@ -43,3 +43,4 @@
 
 - [ ] ทุก acceptance criterion ใน ticket file ถูก tick แล้ว
 - [ ] ไม่มี feature เกินกว่าที่ ticket กำหนด (no gold plating)
+- [ ] ถ้ามีโฟลเดอร์ `prototype/` — UI ที่ implement ตรงกับ prototype (หน้าจอ, layout, visual language, interaction) ไม่คิดหน้าตาใหม่เอง

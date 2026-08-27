@@ -2,6 +2,12 @@
 
 โหลดเพิ่มจาก `coding.md` เมื่องานแตะ React component, hook, i18n, calendar, หรือ responsive UI
 
+## Prototype UI — ถ้ามีโฟลเดอร์ `prototype/`
+
+- `prototype/` คือ **แหล่งความจริงของ UI design** (หน้าจอ, layout, visual language, interaction)
+- ทำให้ UI ของโปรดักต์ตรงกับ prototype — ห้ามคิดหน้าตาใหม่เอง
+- Implement ใหม่บน stack ของโปรดักต์ — ห้าม copy โค้ดจาก prototype เข้าแอป
+
 ## Component conventions
 
 - ใช้ TypeScript สำหรับทุก component — ไม่มี `.jsx`
